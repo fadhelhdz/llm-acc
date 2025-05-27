@@ -1,0 +1,15 @@
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp:3773:5: warning: Added loop label VITIS_LOOP_18_1:   [xilinx-label-all-loops]
+    for (int pos = 0; pos < seq_len; pos++) {
+    ^~~
+    VITIS_LOOP_18_1: 
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp:3773:5: note: FIX-IT applied suggested code changes
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp:3775:2: warning: Added loop label VITIS_LOOP_20_2:   [xilinx-label-all-loops]
+ for (int i = 0; i < 8; i += 2) {
+ ^~~
+ VITIS_LOOP_20_2: 
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp:3775:2: note: FIX-IT applied suggested code changes
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp:3791:5: warning: Added loop label VITIS_LOOP_36_3:   [xilinx-label-all-loops]
+    while (!internal_stream.empty()) {
+    ^~~~~
+    VITIS_LOOP_36_3: 
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp:3791:5: note: FIX-IT applied suggested code changes

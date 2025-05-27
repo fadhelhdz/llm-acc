@@ -1,0 +1,224 @@
+
+
+================================================================
+== Synthesis Summary Report of 'rotary_encoding'
+================================================================
++ General Information: 
+    * Date:           Tue May 27 17:02:40 2025
+    * Version:        2024.2 (Build 5238294 on Nov  8 2024)
+    * Project:        rotary_encoding
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu7ev-ffvc1156-2-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +---------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+------------+-----------+-----+
+    |                   Modules                   | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |      |          |            |           |     |
+    |                   & Loops                   | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM |    DSP   |     FF     |    LUT    | URAM|
+    +---------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+------------+-----------+-----+
+    |+ rotary_encoding                            |     -|  0.24|        -|          -|         -|        -|     -|        no|     -|  16 (~0%)|  1569 (~0%)|  3528 (1%)|    -|
+    | + rotary_encoding_Pipeline_VITIS_LOOP_18_1  |     -|  0.24|     1038|  1.038e+04|         -|     1038|     -|        no|     -|  16 (~0%)|  1399 (~0%)|  3251 (1%)|    -|
+    |  o VITIS_LOOP_18_1                          |    II|  7.30|     1036|  1.036e+04|        29|        8|   127|       yes|     -|         -|           -|          -|    -|
+    |   + sin_or_cos_float_s                      |     -|  0.26|        5|     50.000|         -|        1|     -|       yes|     -|  13 (~0%)|   840 (~0%)|  2410 (1%)|    -|
+    |   + p_hls_fptosi_float_i8                   |     -|  3.20|        0|      0.000|         -|        1|     -|       yes|     -|         -|           -|  393 (~0%)|    -|
+    | + rotary_encoding_Pipeline_VITIS_LOOP_36_3  |     -|  5.14|        -|          -|         -|        -|     -|        no|     -|         -|    12 (~0%)|   48 (~0%)|    -|
+    |  o VITIS_LOOP_36_3                          |     -|  7.30|        -|          -|         2|        1|     -|       yes|     -|         -|           -|          -|    -|
+    +---------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----------+------------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++---------------+------------+---------------+
+| Interface     | Data Width | Address Width |
++---------------+------------+---------------+
+| s_axi_control | 32         | 4             |
++---------------+------------+---------------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AXIS
++----------------+-----------+---------------+-------+--------+--------+
+| Interface      | Direction | Register Mode | TDATA | TREADY | TVALID |
++----------------+-----------+---------------+-------+--------+--------+
+| output_stream  | out       | both          | 8     | 1      | 1      |
+| seq_len_stream | in        | both          | 8     | 1      | 1      |
++----------------+-----------+---------------+-------+--------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------------+-----------+-------------------------+
+| Argument       | Direction | Datatype                |
++----------------+-----------+-------------------------+
+| seq_len_stream | in        | stream<signed char, 0>& |
+| output_stream  | out       | stream<signed char, 0>& |
++----------------+-----------+-------------------------+
+
+* SW-to-HW Mapping
++----------------+----------------+-----------+
+| Argument       | HW Interface   | HW Type   |
++----------------+----------------+-----------+
+| seq_len_stream | seq_len_stream | interface |
+| output_stream  | output_stream  | interface |
++----------------+----------------+-----------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| Name                                        | DSP | Pragma | Variable       | Op        | Impl                     | Latency |
++---------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| + rotary_encoding                           | 16  |        |                |           |                          |         |
+|  + rotary_encoding_Pipeline_VITIS_LOOP_18_1 | 16  |        |                |           |                          |         |
+|    icmp_ln18_fu_149_p2                      |     |        | icmp_ln18      | setlt     | auto                     | 0       |
+|    pos_2_fu_155_p2                          |     |        | pos_2          | add       | fabric                   | 0       |
+|    sitofp_32ns_32_4_no_dsp_1_U31            |     |        | theta          | sitofp    | auto                     | 3       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul            | fmul      | maxdsp                   | 2       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul1           | fmul      | maxdsp                   | 2       |
+|    fdiv_32ns_32ns_32_9_no_dsp_1_U30         |     |        | theta_1        | fdiv      | fabric                   | 8       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul11_1        | fmul      | maxdsp                   | 2       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul13_1        | fmul      | maxdsp                   | 2       |
+|    fdiv_32ns_32ns_32_9_no_dsp_1_U30         |     |        | theta_2        | fdiv      | fabric                   | 8       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul11_2        | fmul      | maxdsp                   | 2       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul13_2        | fmul      | maxdsp                   | 2       |
+|    fdiv_32ns_32ns_32_9_no_dsp_1_U30         |     |        | theta_3        | fdiv      | fabric                   | 8       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul11_3        | fmul      | maxdsp                   | 2       |
+|    fmul_32ns_32ns_32_3_max_dsp_1_U29        | 3   |        | mul13_3        | fmul      | maxdsp                   | 2       |
+|   + sin_or_cos_float_s                      | 13  |        |                |           |                          |         |
+|     closepath_fu_318_p2                     |     |        | closepath      | setlt     | auto                     | 0       |
+|     Ex_fu_411_p2                            |     |        | Ex             | add       | fabric                   | 0       |
+|     select_ln453_fu_416_p3                  |     |        | select_ln453   | select    | auto_sel                 | 0       |
+|     add_ln376_fu_324_p2                     |     |        | add_ln376      | add       | fabric                   | 0       |
+|     addr_fu_330_p3                          |     |        | addr           | select    | auto_sel                 | 0       |
+|     shl_ln379_fu_360_p2                     |     |        | shl_ln379      | shl       | auto_pipe                | 0       |
+|     mul_80s_24ns_80_1_0_U3                  | 5   |        | h              | mul       | auto                     | 0       |
+|     k_fu_423_p3                             |     |        | k              | select    | auto_sel                 | 0       |
+|     Mx_bits_1_fu_433_p2                     |     |        | Mx_bits_1      | sub       | fabric                   | 0       |
+|     Mx_bits_3_fu_438_p3                     |     |        | Mx_bits_3      | select    | auto_sel                 | 0       |
+|     ctlz_30_30_1_0_U4                       |     |        | Mx_zeros       | ctlz      | auto                     | 0       |
+|     shl_ln504_fu_473_p2                     |     |        | shl_ln504      | shl       | auto_pipe                | 0       |
+|     Ex_1_fu_493_p2                          |     |        | Ex_1           | sub       | fabric                   | 0       |
+|     sub_ln506_fu_507_p2                     |     |        | sub_ln506      | sub       | fabric                   | 0       |
+|     select_ln506_fu_513_p3                  |     |        | select_ln506   | select    | auto_sel                 | 0       |
+|     lshr_ln506_fu_529_p2                    |     |        | lshr_ln506     | lshr      | auto_pipe                | 0       |
+|     shl_ln506_fu_535_p2                     |     |        | shl_ln506      | shl       | auto_pipe                | 0       |
+|     select_ln506_1_fu_541_p3                |     |        | select_ln506_1 | select    | auto_sel                 | 0       |
+|     sparsemux_17_3_1_1_0_U5                 |     |        | tmp_4          | sparsemux | compactencoding_dontcare | 0       |
+|     xor_ln242_fu_593_p2                     |     |        | xor_ln242      | xor       | auto                     | 0       |
+|     cos_basis_fu_599_p3                     |     |        | cos_basis      | select    | auto_sel                 | 0       |
+|     Mx_1_fu_606_p3                          |     |        | Mx_1           | select    | auto_sel                 | 0       |
+|     Ex_2_fu_614_p3                          |     |        | Ex_2           | select    | auto_sel                 | 0       |
+|     mul_15ns_15ns_30_1_0_U8                 | 1   |        | mul_ln23       | mul       | auto                     | 0       |
+|     sin_basis_fu_642_p3                     |     |        | sin_basis      | select    | auto_sel                 | 0       |
+|     mul_23s_22ns_45_1_0_U1                  | 2   |        | mul_ln29       | mul       | auto                     | 0       |
+|     mul_15ns_15s_30_1_0_U9                  | 1   |        | mul_ln30       | mul       | auto                     | 0       |
+|     mul_30s_29ns_58_1_0_U2                  | 4   |        | mul_ln32       | mul       | auto                     | 0       |
+|     ctlz_32_32_1_0_U10                      |     |        | c              | ctlz      | auto                     | 0       |
+|     ctlz_32_32_1_0_U11                      |     |        | c_1            | ctlz      | auto                     | 0       |
+|     shl_ln291_fu_1049_p2                    |     |        | shl_ln291      | shl       | auto_pipe                | 0       |
+|     icmp_ln292_fu_1059_p2                   |     |        | icmp_ln292     | seteq     | auto                     | 0       |
+|     shift_1_fu_1065_p2                      |     |        | shift_1        | add       | fabric                   | 0       |
+|     shl_ln291_1_fu_1075_p2                  |     |        | shl_ln291_1    | shl       | auto_pipe                | 0       |
+|     shift_2_fu_1081_p3                      |     |        | shift_2        | select    | auto_sel                 | 0       |
+|     icmp_ln306_fu_1113_p2                   |     |        | icmp_ln306     | seteq     | auto                     | 0       |
+|     or_ln306_fu_1119_p2                     |     |        | or_ln306       | or        | auto                     | 0       |
+|     empty_32_fu_1149_p3                     |     |        | empty_32       | select    | auto_sel                 | 0       |
+|     sparsemux_33_4_1_1_0_U6                 |     |        | tmp_8          | sparsemux | compactencoding_dontcare | 0       |
+|     sparsemux_33_4_1_1_0_U7                 |     |        | tmp_9          | sparsemux | compactencoding_dontcare | 0       |
+|     results_sign_fu_815_p3                  |     |        | results_sign   | select    | auto_sel                 | 0       |
+|     icmp_ln271_fu_823_p2                    |     |        | icmp_ln271     | seteq     | auto                     | 0       |
+|     icmp_ln271_1_fu_406_p2                  |     |        | icmp_ln271_1   | seteq     | auto                     | 0       |
+|     and_ln271_fu_828_p2                     |     |        | and_ln271      | and       | auto                     | 0       |
+|     xor_ln278_fu_833_p2                     |     |        | xor_ln278      | xor       | auto                     | 0       |
+|     results_sign_2_fu_838_p2                |     |        | results_sign_2 | and       | auto                     | 0       |
+|     select_ln259_fu_1157_p3                 |     |        | select_ln259   | select    | auto_sel                 | 0       |
+|     icmp_ln282_fu_843_p2                    |     |        | icmp_ln282     | seteq     | auto                     | 0       |
+|     xor_ln282_fu_848_p2                     |     |        | xor_ln282      | xor       | auto                     | 0       |
+|     results_sign_4_fu_854_p2                |     |        | results_sign_4 | and       | auto                     | 0       |
+|     select_ln282_fu_1164_p3                 |     |        | select_ln282   | select    | auto_sel                 | 0       |
+|     or_ln282_fu_1171_p2                     |     |        | or_ln282       | or        | auto                     | 0       |
+|     results_exp_fu_1176_p3                  |     |        | results_exp    | select    | auto_sel                 | 0       |
+|     select_ln282_2_fu_1184_p3               |     |        | select_ln282_2 | select    | auto_sel                 | 0       |
+|     results_sig_fu_1191_p3                  |     |        | results_sig    | select    | auto_sel                 | 0       |
+|     results_sign_3_fu_860_p3                |     |        | results_sign_3 | select    | auto_sel                 | 0       |
+|     results_exp_1_fu_1199_p3                |     |        | results_exp_1  | select    | auto_sel                 | 0       |
+|     results_sig_1_fu_1206_p3                |     |        | results_sig_1  | select    | auto_sel                 | 0       |
+|   + p_hls_fptosi_float_i8                   | 0   |        |                |           |                          |         |
+|     add_ln317_fu_80_p2                      |     |        | add_ln317      | add       | fabric                   | 0       |
+|     sub_ln18_fu_94_p2                       |     |        | sub_ln18       | sub       | fabric                   | 0       |
+|     select_ln18_fu_104_p3                   |     |        | select_ln18    | select    | auto_sel                 | 0       |
+|     lshr_ln18_fu_120_p2                     |     |        | lshr_ln18      | lshr      | auto_pipe                | 0       |
+|     shl_ln18_fu_126_p2                      |     |        | shl_ln18       | shl       | auto_pipe                | 0       |
+|     val_fu_152_p3                           |     |        | val            | select    | auto_sel                 | 0       |
+|     sub_ln59_fu_160_p2                      |     |        | sub_ln59       | sub       | fabric                   | 0       |
+|     ap_return                               |     |        | result_1       | select    | auto_sel                 | 0       |
++---------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++---------------------------------------------+------------+-----------+------+------+--------+-------------------------------+--------+---------+------------------+
+| Name                                        | Usage      | Type      | BRAM | URAM | Pragma | Variable                      | Impl   | Latency | Bitwidth, Depth, |
+|                                             |            |           |      |      |        |                               |        |         | Banks            |
++---------------------------------------------+------------+-----------+------+------+--------+-------------------------------+--------+---------+------------------+
+| + rotary_encoding                           |            |           | 0    | 0    |        |                               |        |         |                  |
+|   control_s_axi_U                           | interface  | s_axilite |      |      |        |                               |        |         |                  |
+|   internal_stream_fifo_U                    | fifo array |           |      |      |        | internal_stream               | srl    | 0       | 8, 64, 1         |
+|  + rotary_encoding_Pipeline_VITIS_LOOP_18_1 |            |           | 0    | 0    |        |                               |        |         |                  |
+|   + sin_or_cos_float_s                      |            |           | 0    | 0    |        |                               |        |         |                  |
+|     ref_4oPi_table_100_U                    | rom_1p     |           |      |      | pragma | ref_4oPi_table_100            | lutram | 1       | 100, 13, 1       |
+|     second_order_float_sin_cos_K0_U         | rom_1p     |           |      |      | pragma | second_order_float_sin_cos_K0 | lutram | 1       | 30, 256, 1       |
+|     second_order_float_sin_cos_K1_U         | rom_1p     |           |      |      | pragma | second_order_float_sin_cos_K1 | lutram | 1       | 23, 256, 1       |
+|     second_order_float_sin_cos_K2_U         | rom_1p     |           |      |      | pragma | second_order_float_sin_cos_K2 | lutram | 1       | 15, 256, 1       |
++---------------------------------------------+------------+-----------+------+------+--------+-------------------------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------+-----------------------------------+------------------------------------------------------------+
+| Type      | Options                           | Location                                                   |
++-----------+-----------------------------------+------------------------------------------------------------+
+| interface | axis port=seq_len_stream          | rotary_encoding.cpp:8 in rotary_encoding, seq_len_stream   |
+| interface | axis port=output_stream           | rotary_encoding.cpp:9 in rotary_encoding, output_stream    |
+| interface | s_axilite port=return             | rotary_encoding.cpp:10 in rotary_encoding, return          |
+| stream    | variable=internal_stream depth=64 | rotary_encoding.cpp:14 in rotary_encoding, internal_stream |
+| pipeline  | II=1                              | rotary_encoding.cpp:19 in rotary_encoding                  |
+| unroll    |                                   | rotary_encoding.cpp:21 in rotary_encoding                  |
++-----------+-----------------------------------+------------------------------------------------------------+
+
+

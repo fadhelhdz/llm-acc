@@ -1,0 +1,226 @@
+<ENTRY>
+{
+ "thisFile": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\rotary_encoding.hlsrun_cosim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "05/27/25 17:02:49",
+ "timestampMillis": "1748332969453",
+ "buildStep": {
+  "cmdId": "330afae9-b6f3-4a42-a937-d72bb6509859",
+  "name": "vitis-run",
+  "logFile": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\logs\\rotary_encoding.steps.log",
+  "commandLine": "C:/Xilinx/Vitis/2024.2/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --cosim --config E:\\projects\\LLM_acc\\rotary_encoding\\hls_config.cfg --work_dir rotary_encoding ",
+  "args": [
+   "--mode",
+   "hls",
+   "--cosim",
+   "--config",
+   "E:\\projects\\LLM_acc\\rotary_encoding\\hls_config.cfg",
+   "--work_dir",
+   "rotary_encoding"
+  ],
+  "iniFiles": [],
+  "cwd": "E:\\projects\\LLM_acc\\rotary_encoding"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "05/27/25 17:02:49",
+ "timestampMillis": "1748332969453",
+ "status": {
+  "cmdId": "330afae9-b6f3-4a42-a937-d72bb6509859",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977264",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_RTL_COSIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "rotary_encoding",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.2"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977265",
+ "buildStep": {
+  "cmdId": "ccc62771-d9f7-44e7-99aa-3a23b0b8529d",
+  "name": "",
+  "logFile": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "E:\\projects\\LLM_acc\\rotary_encoding"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977265",
+ "status": {
+  "cmdId": "ccc62771-d9f7-44e7-99aa-3a23b0b8529d",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977266",
+ "report": {
+  "path": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\hls\\sim\\report\\rotary_encoding_cosim.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_COSIMULATION",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977266",
+ "report": {
+  "path": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_DATAFLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977266",
+ "report": {
+  "path": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_FUNCTION_CALL_GRAPH_COSIM",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977266",
+ "report": {
+  "path": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_TIMELINE_TRACE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:02:57",
+ "timestampMillis": "1748332977267",
+ "report": {
+  "path": "E:/projects\\LLM_acc\\rotary_encoding\\rotary_encoding\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_WAVE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "05/27/25 17:03:47",
+ "timestampMillis": "1748333027785",
+ "status": {
+  "cmdId": "ccc62771-d9f7-44e7-99aa-3a23b0b8529d",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "05/27/25 17:03:47",
+ "timestampMillis": "1748333027973",
+ "status": {
+  "cmdId": "330afae9-b6f3-4a42-a937-d72bb6509859",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:03:47",
+ "timestampMillis": "1748333027973",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "05/27/25 17:03:47",
+ "timestampMillis": "1748333027973",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

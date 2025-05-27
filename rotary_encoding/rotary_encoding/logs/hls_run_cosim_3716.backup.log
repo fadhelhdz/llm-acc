@@ -1,0 +1,397 @@
+  **** HLS Build v2024.2 5238294
+INFO: [HLS 200-2005] Using work_dir E:/projects/LLM_acc/rotary_encoding/rotary_encoding 
+INFO: [HLS 200-1611] Setting target device to 'xczu7ev-ffvc1156-2-e'
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=rotary_encoding.cpp' from E:/projects/LLM_acc/rotary_encoding/hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file 'E:/projects/LLM_acc/rotary_encoding/rotary_encoding.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=tb_rotary_encoding.cpp' from E:/projects/LLM_acc/rotary_encoding/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file 'E:/projects/LLM_acc/rotary_encoding/tb_rotary_encoding.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=rotary_encoding' from E:/projects/LLM_acc/rotary_encoding/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from E:/projects/LLM_acc/rotary_encoding/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'part=xczu7ev-ffvc1156-2-e' from E:/projects/LLM_acc/rotary_encoding/hls_config.cfg(1)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from E:/projects/LLM_acc/rotary_encoding/hls_config.cfg(5)
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "C:/Xilinx/Vitis/2024.2/vcxx/libexec/clang++"
+   Compiling apatb_rotary_encoding_util.cpp
+   Compiling tb_rotary_encoding.cpp_pre.cpp.tb.cpp
+   Compiling rotary_encoding.cpp_pre.cpp.tb.cpp
+   Compiling apatb_rotary_encoding.cpp
+   Compiling apatb_rotary_encoding_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+Output for seq_len = 3:
+array([
+  [ 127,    0,  127,    0,  127,    0,  127,    0],
+  [  68,  106,  126,    1,  127,    0,  127,    0],
+  [ -52,  115,  126,    2,  127,    0,  127,    0]
+], dtype=int8)
+
+Output for seq_len = 4:
+array([
+  [ 127,    0,  127,    0,  127,    0,  127,    0],
+  [  68,  106,  126,    1,  127,    0,  127,    0],
+  [ -52,  115,  126,    2,  127,    0,  127,    0],
+  [-125,   17,  126,    3,  126,    0,  127,    0]
+], dtype=int8)
+
+Output for seq_len = 5:
+array([
+  [ 127,    0,  127,    0,  127,    0,  127,    0],
+  [  68,  106,  126,    1,  127,    0,  127,    0],
+  [ -52,  115,  126,    2,  127,    0,  127,    0],
+  [-125,   17,  126,    3,  126,    0,  127,    0],
+  [ -83,  -96,  126,    5,  126,    0,  127,    0]
+], dtype=int8)
+
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 40
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+WARNING: C:/Xilinx/Vivado/2024.2/tps/win64/jre11.0.16_1 does not exist.
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Tue May 27 15:12:01 2025
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_vivado_gen_ip.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 642.094 ; gain = 202.574
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+WARNING: [IP_Flow 19-4832] The IP name 'rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1_ip'...
+WARNING: [IP_Flow 19-4832] The IP name 'rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1_ip'...
+WARNING: [IP_Flow 19-4832] The IP name 'rotary_encoding_sitofp_32ns_32_4_no_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'rotary_encoding_sitofp_32ns_32_4_no_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'rotary_encoding_sitofp_32ns_32_4_no_dsp_1_ip'...
+INFO: [Common 17-206] Exiting Vivado at Tue May 27 15:12:21 2025...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\sim\verilog>set PATH= 
+
+E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\sim\verilog>call C:/Xilinx/Vivado/2024.2/bin/xelab xil_defaultlib.apatb_rotary_encoding_top glbl -Oenable_linking_all_libraries  -prj rotary_encoding.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm  -L floating_point_v7_0_24 -L floating_point_v7_1_19 --lib "ieee_proposed=./ieee_proposed" -s rotary_encoding  
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_rotary_encoding_top glbl -Oenable_linking_all_libraries -prj rotary_encoding.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_0_24 -L floating_point_v7_1_19 --lib ieee_proposed=./ieee_proposed -s rotary_encoding 
+Multi-threading is on. Using 14 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/ip/xil_defaultlib/rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1_ip.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1_ip
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/ip/xil_defaultlib/rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1_ip.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1_ip
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/ip/xil_defaultlib/rotary_encoding_sitofp_32ns_32_4_no_dsp_1_ip.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sitofp_32ns_32_4_no_dsp_1_ip
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/AESL_axi_s_output_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_output_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/AESL_axi_s_seq_len_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_seq_len_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/AESL_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_rotary_encoding_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_ctlz_30_30_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_ctlz_30_30_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_ctlz_32_32_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_ctlz_32_32_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_fdiv_32ns_32ns_32_9_no_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_fmul_32ns_32ns_32_3_max_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_mul_15ns_15ns_30_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_mul_15ns_15ns_30_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_mul_15ns_15s_30_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_mul_15ns_15s_30_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_mul_23s_22ns_45_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_mul_23s_22ns_45_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_mul_30s_29ns_58_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_mul_30s_29ns_58_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_mul_80s_24ns_80_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_mul_80s_24ns_80_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_p_hls_fptosi_float_i8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_p_hls_fptosi_float_i8
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_regslice_both
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_rotary_encoding_Pipeline_VITIS_LOOP_19_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_rotary_encoding_Pipeline_VITIS_LOOP_19_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sin_or_cos_float_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sin_or_cos_float_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sin_or_cos_float_s_ref_4oPi_table_100_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sin_or_cos_float_s_ref_4oPi_table_100_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sin_or_cos_float_s_second_order_float_sin_cos_K0_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sin_or_cos_float_s_second_order_float_sin_cos_K0_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sin_or_cos_float_s_second_order_float_sin_cos_K1_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sin_or_cos_float_s_second_order_float_sin_cos_K1_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sin_or_cos_float_s_second_order_float_sin_cos_K2_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sin_or_cos_float_s_second_order_float_sin_cos_K2_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sitofp_32ns_32_4_no_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sitofp_32ns_32_4_no_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sparsemux_17_3_1_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sparsemux_17_3_1_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding_sparsemux_33_4_1_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rotary_encoding_sparsemux_33_4_1_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package floating_point_v7_1_19.floating_point_v7_1_19_viv_comp
+Compiling package ieee.numeric_std
+Compiling package xbip_utils_v3_0_14.xbip_utils_v3_0_14_pkg
+Compiling package axi_utils_v2_0_10.axi_utils_v2_0_10_pkg
+Compiling package floating_point_v7_1_19.floating_point_v7_1_19_consts
+Compiling package ieee.math_real
+Compiling package floating_point_v7_1_19.floating_point_v7_1_19_exp_table...
+Compiling package mult_gen_v12_0_22.mult_gen_v12_0_22_pkg
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package floating_point_v7_1_19.floating_point_v7_1_19_pkg
+Compiling package floating_point_v7_1_19.flt_utils
+Compiling package unisim.vcomponents
+Compiling package xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv_comp
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package floating_point_v7_1_19.vt2mutils
+Compiling package floating_point_v7_1_19.vt2mcomps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.rotary_encoding_sin_or_cos_float...
+Compiling module xil_defaultlib.rotary_encoding_sin_or_cos_float...
+Compiling module xil_defaultlib.rotary_encoding_sin_or_cos_float...
+Compiling module xil_defaultlib.rotary_encoding_sin_or_cos_float...
+Compiling module xil_defaultlib.rotary_encoding_mul_23s_22ns_45_...
+Compiling module xil_defaultlib.rotary_encoding_mul_30s_29ns_58_...
+Compiling module xil_defaultlib.rotary_encoding_mul_80s_24ns_80_...
+Compiling module xil_defaultlib.rotary_encoding_ctlz_30_30_1_0(d...
+Compiling module xil_defaultlib.rotary_encoding_sparsemux_17_3_1...
+Compiling module xil_defaultlib.rotary_encoding_sparsemux_33_4_1...
+Compiling module xil_defaultlib.rotary_encoding_mul_15ns_15ns_30...
+Compiling module xil_defaultlib.rotary_encoding_mul_15ns_15s_30_...
+Compiling module xil_defaultlib.rotary_encoding_ctlz_32_32_1_0(d...
+Compiling module xil_defaultlib.rotary_encoding_sin_or_cos_float...
+Compiling module xil_defaultlib.rotary_encoding_p_hls_fptosi_flo...
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=7,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=16,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=24,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=17,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=25,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=48,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_19.fix_mult_dsp48e1_sgl [\fix_mult_dsp48e1_sgl(registers=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.fix_mult [\fix_mult(c_xdevicefamily="zynqu...]
+Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
+Compiling architecture xorcy_v of entity unisim.XORCY [xorcy_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=0,fast_inp...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity floating_point_v7_1_19.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=0,fast_input=true)...]
+Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=3,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=14,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_mult_exp [\flt_mult_exp(c_xdevicefamily="z...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=30,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=18,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=30,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_19.flt_round_dsp_opt_full [\flt_round_dsp_opt_full(c_xdevic...]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_mult_round [\flt_mult_round(c_xdevicefamily=...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_dec_op_lat [\flt_dec_op_lat(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_mult [\flt_mult(c_xdevicefamily="zynqu...]
+Compiling module unisims_ver.x_lut1_mux2
+Compiling module unisims_ver.LUT1
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
+Compiling module xil_defaultlib.rotary_encoding_fmul_32ns_32ns_3...
+Compiling module xil_defaultlib.rotary_encoding_fmul_32ns_32ns_3...
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=25,length=0,fast_in...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_div_mant_addsub [\flt_div_mant_addsub(c_xdevicefa...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=26,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=25,fast_input=true)...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_div_mant_addsub [\flt_div_mant_addsub(c_xdevicefa...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=26)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [delay_default]
+Compiling architecture virtex of entity floating_point_v7_1_19.flt_div_mant [\flt_div_mant(c_xdevicefamily="z...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=10,length=0,fast_in...]
+Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=6,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=6)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=3,length=6,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=6,fast_inp...]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_div_exp [\flt_div_exp(c_xdevicefamily="no...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=12,length=0,fast_in...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=3,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_round_bit [\flt_round_bit(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_19.renorm_and_round_logic [\renorm_and_round_logic(c_xdevic...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_dec_op_lat [\flt_dec_op_lat(c_xdevicefamily=...]
+Compiling architecture virtex of entity floating_point_v7_1_19.flt_div [\flt_div(c_xdevicefamily="zynqup...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
+Compiling module xil_defaultlib.rotary_encoding_fdiv_32ns_32ns_3...
+Compiling module xil_defaultlib.rotary_encoding_fdiv_32ns_32ns_3...
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture rtl of entity floating_point_v7_1_19.norm_zero_det [\norm_zero_det(data_width=7,norm...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,fast_input=true)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.mux4 [\mux4(c_xdevicefamily="zynquplus...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.mux4 [\mux4(c_xdevicefamily="zynquplus...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture rtl of entity floating_point_v7_1_19.lead_zero_encode [\lead_zero_encode(c_xdevicefamil...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.shift_msb_first [\shift_msb_first(a_width=32,resu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=12,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture rtl of entity floating_point_v7_1_19.renorm_and_round_logic [\renorm_and_round_logic(c_xdevic...]
+Compiling architecture synth of entity floating_point_v7_1_19.fix_to_flt_conv_exp [\fix_to_flt_conv_exp(c_xdevicefa...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_dec_op [\flt_dec_op(c_xdevicefamily="zyn...]
+Compiling architecture struct of entity floating_point_v7_1_19.fix_to_flt_conv [\fix_to_flt_conv(c_xdevicefamily...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
+Compiling module xil_defaultlib.rotary_encoding_sitofp_32ns_32_4...
+Compiling module xil_defaultlib.rotary_encoding_sitofp_32ns_32_4...
+Compiling module xil_defaultlib.rotary_encoding_flow_control_loo...
+Compiling module xil_defaultlib.rotary_encoding_rotary_encoding_...
+Compiling module xil_defaultlib.rotary_encoding_control_s_axi
+Compiling module xil_defaultlib.rotary_encoding_regslice_both
+Compiling module xil_defaultlib.rotary_encoding
+Compiling module xil_defaultlib.fifo(DEPTH=2)
+Compiling module xil_defaultlib.AESL_axi_s_seq_len_stream
+Compiling module xil_defaultlib.fifo(DEPTH=40)
+Compiling module xil_defaultlib.AESL_axi_s_output_stream
+Compiling module xil_defaultlib.AESL_axi_slave_control
+Compiling module xil_defaultlib.AESL_deadlock_idx0_monitor
+Compiling module xil_defaultlib.AESL_deadlock_kernel_monitor_top...
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_rotary_encoding_top
+Compiling module work.glbl
+Built simulation snapshot rotary_encoding
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Tue May 27 15:12:44 2025
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/rotary_encoding/xsim_script.tcl
+# xsim {rotary_encoding} -autoloadwcfg -tclbatch {rotary_encoding.tcl}
+Time resolution is 1 ps
+source rotary_encoding.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 3 [0.00%] @ "125000"
+// RTL Simulation : 1 / 3 [0.00%] @ "605000"
+// RTL Simulation : 2 / 3 [0.00%] @ "1075000"
+// RTL Simulation : 3 / 3 [100.00%] @ "1605000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 1665 ns : File "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding.autotb.v" Line 352
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue May 27 15:12:47 2025...
+INFO: [COSIM 212-316] Starting C post checking ...
+Output for seq_len = 3:
+array([
+  [ 127,    0,  106,  115,  127,    0,  127,    0],
+  [ 127,    0,    0,    0, ERROR [HLS SIM]: an hls::stream is read while empty, which may result in RTL simulation hanging.
+If this is not expected, execute C simulation in debug mode in the GUI and examine the source code location of the blocked hls::stream::read() call to debug.
+If this is expected, add -DALLOW_EMPTY_HLS_STREAM_READS to -cflags to turn this error into a warning and allow empty hls::stream reads to return the default value for the data type.
+ERROR: [COSIM 212-361] C TB post check failed, nonzero return value '3'.
+ERROR: [COSIM 212-4] *** C/RTL co-simulation finished: FAIL ***
+ERROR: 
+INFO: [HLS 200-112] Total CPU user time: 6 seconds. Total CPU system time: 2 seconds. Total elapsed time: 69.416 seconds; peak allocated memory: 687.234 MB.

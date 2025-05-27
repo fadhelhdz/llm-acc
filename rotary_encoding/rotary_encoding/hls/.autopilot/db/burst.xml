@@ -1,0 +1,4 @@
+<VitisHLS:BurstInfo>
+    <burst group="BURST_VERBOSE_MISSED" fe_name="CouldNotAnalyzeBoundsPatternMissed" src_info="rotary_encoding.cpp:36:22" msg_id="214-252" msg_severity="INFO" msg_body="Could not analyze the loop bounds" resolution="214-252" LoopLoc="rotary_encoding.cpp:36:22" LoopName="VITIS_LOOP_36_3" ParentFunc="rotary_encoding(hls::stream&lt;signed char, 0&gt;&amp;, hls::stream&lt;signed char, 0&gt;&amp;)"/>
+</VitisHLS:BurstInfo>
+

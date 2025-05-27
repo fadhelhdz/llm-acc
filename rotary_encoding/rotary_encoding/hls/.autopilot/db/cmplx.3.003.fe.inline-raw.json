@@ -1,0 +1,73 @@
+{
+  "0": {
+    "basicblocks": 8,
+    "calls": "2 2 2 2 1 1 3 3 1 1 3 3 1 1 3 3 1 1 3 3",
+    "file": "rotary_encoding.cpp",
+    "fileloc": 7,
+    "instructions": 64,
+    "name": "rotary_encoding",
+    "total_instructions": 5848
+  },
+  "1": {
+    "basicblocks": 30,
+    "calls": "",
+    "file": "hls_hotbm.h",
+    "fileloc": 209,
+    "instructions": 370,
+    "loads": {
+      "G": 10,
+      "L": 23
+    },
+    "name": "sin_or_cos<float>",
+    "stores": {
+      "L": 33
+    },
+    "total_instructions": 370
+  },
+  "2": {
+    "basicblocks": 30,
+    "calls": "4 4 4 4 4 4 4 4",
+    "file": "hls_pow.h",
+    "fileloc": 291,
+    "instructions": 478,
+    "loads": {
+      "G": 4,
+      "L": 21
+    },
+    "name": "pow_generic<float>",
+    "stores": {
+      "L": 42
+    },
+    "total_instructions": 606
+  },
+  "3": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "lib_floatconversion.cpp",
+    "fileloc": 49,
+    "instructions": 50,
+    "loads": {
+      "L": 4
+    },
+    "name": "__hls_fptosi_float_i8",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 50
+  },
+  "4": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "x_hls_utils.h",
+    "fileloc": 346,
+    "instructions": 16,
+    "loads": {
+      "L": 4
+    },
+    "name": "to_ieee",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 16
+  }
+}

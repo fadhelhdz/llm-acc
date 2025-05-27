@@ -1,0 +1,133 @@
+
+
+================================================================
+== Vitis HLS Report for 'rotary_encoding_Pipeline_VITIS_LOOP_36_3'
+================================================================
+* Date:           Tue May 27 17:02:37 2025
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        rotary_encoding
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xczu7ev-ffvc1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  2.161 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |        ?|        ?|         ?|         ?|    0|    0|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_36_3  |        ?|        ?|         2|          1|          1|     ?|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 2
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 2, States = { 1 2 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.16>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %internal_stream, void @empty_4, i32 0, i32 0, void @empty_1, i32 0, i32 0, void @empty_1, void @empty_1, void @empty_1, i32 0, i32 0, i32 0, i32 0, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0"   --->   Operation 5 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %output_stream, void @empty, i32 0, i32 0, void @empty_0, i32 0, i32 0, void @empty_1, void @empty_1, void @empty_1, i32 0, i32 0, i32 0, i32 0, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0"   --->   Operation 6 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%br_ln36 = br void %while.cond" [rotary_encoding.cpp:36]   --->   Operation 7 'br' 'br_ln36' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] ( I:0.00ns O:0.00ns )   --->   "%tmp_s = nbreadreq i1 @_ssdm_op_NbReadReq.ap_fifo.i8P0A, i8 %internal_stream, i32 1" [rotary_encoding.cpp:36]   --->   Operation 8 'nbreadreq' 'tmp_s' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 2.16> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 8> <Depth = 64> <FIFO>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%br_ln36 = br i1 %tmp_s, void %while.end.exitStub, void %while.body" [rotary_encoding.cpp:36]   --->   Operation 9 'br' 'br_ln36' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] ( I:2.16ns O:2.16ns )   --->   "%internal_stream_read = read i8 @_ssdm_op_Read.ap_fifo.volatile.i8P0A, i8 %internal_stream" [rotary_encoding.cpp:37]   --->   Operation 10 'read' 'internal_stream_read' <Predicate = (tmp_s)> <Delay = 2.16> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 2.16> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 8> <Depth = 64> <FIFO>
+ST_1 : Operation 15 [1/1] (0.42ns)   --->   "%ret_ln0 = ret"   --->   Operation 15 'ret' 'ret_ln0' <Predicate = (!tmp_s)> <Delay = 0.42>
+
+State 2 <SV = 1> <Delay = 0.44>
+ST_2 : Operation 11 [1/1] (0.00ns)   --->   "%specpipeline_ln37 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty_1" [rotary_encoding.cpp:37]   --->   Operation 11 'specpipeline' 'specpipeline_ln37' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 12 [1/1] (0.00ns)   --->   "%specloopname_ln36 = specloopname void @_ssdm_op_SpecLoopName, void @empty_6" [rotary_encoding.cpp:36]   --->   Operation 12 'specloopname' 'specloopname_ln36' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 13 [1/1] (0.44ns)   --->   "%write_ln37 = write void @_ssdm_op_Write.axis.volatile.i8P128A, i8 %output_stream, i8 %internal_stream_read" [rotary_encoding.cpp:37]   --->   Operation 13 'write' 'write_ln37' <Predicate = true> <Delay = 0.44> <CoreInst = "regslice">   --->   Core 147 'regslice' <Latency = 0> <II = 1> <Delay = 0.56> <Adapter> <Opcode : 'read' 'write'>
+ST_2 : Operation 14 [1/1] (0.00ns)   --->   "%br_ln36 = br void %while.cond" [rotary_encoding.cpp:36]   --->   Operation 14 'br' 'br_ln36' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 2.161ns
+The critical path consists of the following:
+	fifo request operation ('tmp_s', rotary_encoding.cpp:36) on port 'internal_stream' (rotary_encoding.cpp:36) [7]  (0.000 ns)
+	fifo read operation ('internal_stream_read', rotary_encoding.cpp:37) on port 'internal_stream' (rotary_encoding.cpp:37) [12]  (2.161 ns)
+
+ <State 2>: 0.440ns
+The critical path consists of the following:
+	axis write operation ('write_ln37', rotary_encoding.cpp:37) on port 'output_stream' (rotary_encoding.cpp:37) [13]  (0.440 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

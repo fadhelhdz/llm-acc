@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue May 27 17:03:45 2025
+# Process ID         : 24652
+# Current directory  : E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/rotary_encoding/xsim_script.tcl}
+# Log file           : E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/xsim.log
+# Journal file       : E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog\xsim.jou
+# Running On         : ndhel97
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26100
+# Processor Detail   : AMD Ryzen 7 5800H with Radeon Graphics         
+# CPU Frequency      : 3194 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16474 MB
+# Swap memory        : 21474 MB
+# Total Virtual      : 37949 MB
+# Available Virtual  : 15812 MB
+#-----------------------------------------------------------
+source xsim.dir/rotary_encoding/xsim_script.tcl
+# xsim {rotary_encoding} -autoloadwcfg -tclbatch {rotary_encoding.tcl}
+Time resolution is 1 ps
+source rotary_encoding.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 3 [n/a] @ "125000"
+// RTL Simulation : 1 / 3 [n/a] @ "1085000"
+// RTL Simulation : 2 / 3 [n/a] @ "2155000"
+// RTL Simulation : 3 / 3 [n/a] @ "3345000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 3405 ns : File "E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/sim/verilog/rotary_encoding.autotb.v" Line 352
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue May 27 17:03:47 2025...

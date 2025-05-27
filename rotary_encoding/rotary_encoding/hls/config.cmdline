@@ -1,0 +1,3 @@
+relativeroot=E:/projects/LLM_acc/rotary_encoding
+original_argv=--mode hls --package --config E:\projects\LLM_acc\rotary_encoding\hls_config.cfg --work_dir rotary_encoding 
+

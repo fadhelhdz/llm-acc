@@ -1,0 +1,31 @@
+---
+MainSourceFile:  'E:/projects/LLM_acc/rotary_encoding/rotary_encoding/hls/.autopilot/db/rotary_encoding.pp.0.cpp'
+Diagnostics:     
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_18_1:  '
+    FileOffset:      18
+    FilePath:        rotary_encoding.cpp
+    Replacements:    
+      - FilePath:        'E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp'
+        Offset:          115631
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_18_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_20_2:  '
+    FileOffset:      20
+    FilePath:        rotary_encoding.cpp
+    Replacements:    
+      - FilePath:        'E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp'
+        Offset:          115700
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_20_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_36_3:  '
+    FileOffset:      36
+    FilePath:        rotary_encoding.cpp
+    Replacements:    
+      - FilePath:        'E:\projects\LLM_acc\rotary_encoding\rotary_encoding\hls\.autopilot\db\rotary_encoding.pp.0.cpp'
+        Offset:          116170
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_36_3: '
+...

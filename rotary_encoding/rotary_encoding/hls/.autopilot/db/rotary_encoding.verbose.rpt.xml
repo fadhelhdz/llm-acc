@@ -1,0 +1,144 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'rotary_encoding'" level="0">
+<item name = "Date">Tue May 27 17:02:40 2025
+</item>
+<item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
+<item name = "Project">rotary_encoding</item>
+<item name = "Solution">hls (Vivado IP Flow Target)</item>
+<item name = "Product family">zynquplus</item>
+<item name = "Target device">xczu7ev-ffvc1156-2-e</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">10.00 ns, 7.057 ns, 2.70 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">?, ?, ?, ?, ?, ?, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64">rotary_encoding_Pipeline_VITIS_LOOP_18_1, 2, 1038, 20.000 ns, 10.380 us, 1, 1024, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79">rotary_encoding_Pipeline_VITIS_LOOP_36_3, ?, ?, ?, ?, 0, 0, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 4, -</column>
+<column name="FIFO">-, -, 99, 118, -</column>
+<column name="Instance">0, 16, 1447, 3337, 0</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, 0, 67, -</column>
+<column name="Register">-, -, 23, -, -</column>
+<specialColumn name="Available">624, 1728, 460800, 230400, 96</specialColumn>
+<specialColumn name="Utilization (%)">0, ~0, ~0, 1, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="control_s_axi_U">control_s_axi, 0, 0, 36, 40, 0</column>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64">rotary_encoding_Pipeline_VITIS_LOOP_18_1, 0, 16, 1399, 3251, 0</column>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79">rotary_encoding_Pipeline_VITIS_LOOP_36_3, 0, 0, 12, 46, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+<column name="internal_stream_fifo_U">0, 99, 0, -, 64, 8, 512</column>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79_output_stream_TREADY">and, 0, 0, 2, 1, 1</column>
+<column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_NS_fsm">31, 6, 1, 6</column>
+<column name="internal_stream_read">9, 2, 1, 2</column>
+<column name="internal_stream_write">9, 2, 1, 2</column>
+<column name="output_stream_TDATA_int_regslice">9, 2, 8, 16</column>
+<column name="seq_len_stream_TDATA_blk_n">9, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="ap_CS_fsm">5, 0, 5, 0</column>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79_ap_start_reg">1, 0, 1, 0</column>
+<column name="output_stream_TDATA_reg">8, 0, 8, 0</column>
+<column name="seq_len_reg_92">8, 0, 8, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="s_axi_control_AWVALID">in, 1, s_axi, control, return void</column>
+<column name="s_axi_control_AWREADY">out, 1, s_axi, control, return void</column>
+<column name="s_axi_control_AWADDR">in, 4, s_axi, control, return void</column>
+<column name="s_axi_control_WVALID">in, 1, s_axi, control, return void</column>
+<column name="s_axi_control_WREADY">out, 1, s_axi, control, return void</column>
+<column name="s_axi_control_WDATA">in, 32, s_axi, control, return void</column>
+<column name="s_axi_control_WSTRB">in, 4, s_axi, control, return void</column>
+<column name="s_axi_control_ARVALID">in, 1, s_axi, control, return void</column>
+<column name="s_axi_control_ARREADY">out, 1, s_axi, control, return void</column>
+<column name="s_axi_control_ARADDR">in, 4, s_axi, control, return void</column>
+<column name="s_axi_control_RVALID">out, 1, s_axi, control, return void</column>
+<column name="s_axi_control_RREADY">in, 1, s_axi, control, return void</column>
+<column name="s_axi_control_RDATA">out, 32, s_axi, control, return void</column>
+<column name="s_axi_control_RRESP">out, 2, s_axi, control, return void</column>
+<column name="s_axi_control_BVALID">out, 1, s_axi, control, return void</column>
+<column name="s_axi_control_BREADY">in, 1, s_axi, control, return void</column>
+<column name="s_axi_control_BRESP">out, 2, s_axi, control, return void</column>
+<column name="ap_clk">in, 1, ap_ctrl_hs, rotary_encoding, return value</column>
+<column name="ap_rst_n">in, 1, ap_ctrl_hs, rotary_encoding, return value</column>
+<column name="interrupt">out, 1, ap_ctrl_hs, rotary_encoding, return value</column>
+<column name="seq_len_stream_TDATA">in, 8, axis, seq_len_stream, pointer</column>
+<column name="seq_len_stream_TVALID">in, 1, axis, seq_len_stream, pointer</column>
+<column name="seq_len_stream_TREADY">out, 1, axis, seq_len_stream, pointer</column>
+<column name="output_stream_TDATA">out, 8, axis, output_stream, pointer</column>
+<column name="output_stream_TVALID">out, 1, axis, output_stream, pointer</column>
+<column name="output_stream_TREADY">in, 1, axis, output_stream, pointer</column>
+</table>
+</item>
+</section>
+</profile>

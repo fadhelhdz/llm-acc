@@ -1,0 +1,27 @@
+[
+  {
+    "directory": "E:\\projects\\LLM_acc\\rotary_encoding",
+    "arguments": [
+      "C:\\Xilinx\\Vitis\\2024.2\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\Xilinx\\Vitis\\2024.2\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls",
+      "-hls-syn-headers-dir=C:\\Xilinx\\Vitis\\2024.2\\common\\technology\\autopilot",
+      "-fhlstoplevel=rotary_encoding",
+      "-c",
+      "E:\\projects\\LLM_acc\\rotary_encoding\\rotary_encoding.cpp"
+    ],
+    "file": "E:\\projects\\LLM_acc\\rotary_encoding\\rotary_encoding.cpp"
+  },
+  {
+    "directory": "E:\\projects\\LLM_acc\\rotary_encoding",
+    "arguments": [
+      "C:\\Xilinx\\Vitis\\2024.2\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\Xilinx\\Vitis\\2024.2\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=C:\\Xilinx\\Vitis\\2024.2\\include",
+      "-c",
+      "E:\\projects\\LLM_acc\\rotary_encoding\\tb_rotary_encoding.cpp"
+    ],
+    "file": "E:\\projects\\LLM_acc\\rotary_encoding\\tb_rotary_encoding.cpp"
+  }
+]

@@ -1,0 +1,5 @@
+,AESL_inst_rotary_encoding,,module_status1.csv
+,grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64,,module_status2.csv
+grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64,grp_sin_or_cos_float_s_fu_79,,module_status3.csv
+grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64,grp_p_hls_fptosi_float_i8_fu_95,,module_status4.csv
+,grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79,,module_status5.csv

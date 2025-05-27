@@ -1,0 +1,12 @@
+{
+  "name": "rotary_encoding",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "rotary_encoding"
+  },
+  "template": "empty_hls_component"
+}

@@ -1,0 +1,171 @@
+
+
+================================================================
+== Vitis HLS Report for 'rotary_encoding'
+================================================================
+* Date:           Tue May 27 17:02:40 2025
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        rotary_encoding
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xczu7ev-ffvc1156-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.057 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------------------+------------------------------------------+---------+---------+-----------+-----------+-----+------+------------------------------------------------+
+        |                                                    |                                          |  Latency (cycles) |   Latency (absolute)  |  Interval  |                    Pipeline                    |
+        |                      Instance                      |                  Module                  |   min   |   max   |    min    |    max    | min |  max |                      Type                      |
+        +----------------------------------------------------+------------------------------------------+---------+---------+-----------+-----------+-----+------+------------------------------------------------+
+        |grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64  |rotary_encoding_Pipeline_VITIS_LOOP_18_1  |        2|     1038|  20.000 ns|  10.380 us|    1|  1024|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79  |rotary_encoding_Pipeline_VITIS_LOOP_36_3  |        ?|        ?|          ?|          ?|    0|     0|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +----------------------------------------------------+------------------------------------------+---------+---------+-----------+-----------+-----+------+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|       4|    -|
+|FIFO             |        -|     -|      99|     118|    -|
+|Instance         |        0|    16|    1447|    3337|    0|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       0|      67|    -|
+|Register         |        -|     -|      23|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|    16|    1569|    3526|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      624|  1728|  460800|  230400|   96|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|    ~0|      ~0|       1|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------------------+------------------------------------------+---------+----+------+------+-----+
+    |                      Instance                      |                  Module                  | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +----------------------------------------------------+------------------------------------------+---------+----+------+------+-----+
+    |control_s_axi_U                                     |control_s_axi                             |        0|   0|    36|    40|    0|
+    |grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64  |rotary_encoding_Pipeline_VITIS_LOOP_18_1  |        0|  16|  1399|  3251|    0|
+    |grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79  |rotary_encoding_Pipeline_VITIS_LOOP_36_3  |        0|   0|    12|    46|    0|
+    +----------------------------------------------------+------------------------------------------+---------+----+------+------+-----+
+    |Total                                               |                                          |        0|  16|  1447|  3337|    0|
+    +----------------------------------------------------+------------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +------------------------+---------+----+----+-----+------+-----+---------+
+    |          Name          | BRAM_18K| FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +------------------------+---------+----+----+-----+------+-----+---------+
+    |internal_stream_fifo_U  |        0|  99|   0|    -|    64|    8|      512|
+    +------------------------+---------+----+----+-----+------+-----+---------+
+    |Total                   |        0|  99|   0|    0|    64|    8|      512|
+    +------------------------+---------+----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +-------------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |                              Variable Name                              | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79_output_stream_TREADY  |       and|   0|  0|   2|           1|           1|
+    |ap_block_state1                                                          |        or|   0|  0|   2|           1|           1|
+    +-------------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                                                    |          |   0|  0|   4|           2|           2|
+    +-------------------------------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------------------------+----+-----------+-----+-----------+
+    |               Name               | LUT| Input Size| Bits| Total Bits|
+    +----------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                         |  31|          6|    1|          6|
+    |internal_stream_read              |   9|          2|    1|          2|
+    |internal_stream_write             |   9|          2|    1|          2|
+    |output_stream_TDATA_int_regslice  |   9|          2|    8|         16|
+    |seq_len_stream_TDATA_blk_n        |   9|          2|    1|          2|
+    +----------------------------------+----+-----------+-----+-----------+
+    |Total                             |  67|         14|   12|         28|
+    +----------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------------+---+----+-----+-----------+
+    |                               Name                              | FF| LUT| Bits| Const Bits|
+    +-----------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                        |  5|   0|    5|          0|
+    |grp_rotary_encoding_Pipeline_VITIS_LOOP_18_1_fu_64_ap_start_reg  |  1|   0|    1|          0|
+    |grp_rotary_encoding_Pipeline_VITIS_LOOP_36_3_fu_79_ap_start_reg  |  1|   0|    1|          0|
+    |output_stream_TDATA_reg                                          |  8|   0|    8|          0|
+    |seq_len_reg_92                                                   |  8|   0|    8|          0|
+    +-----------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                            | 23|   0|   23|          0|
+    +-----------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-----------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |  Source Object  |    C Type    |
++-----------------------+-----+-----+------------+-----------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|          control|   return void|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|          control|   return void|
+|s_axi_control_AWADDR   |   in|    4|       s_axi|          control|   return void|
+|s_axi_control_WVALID   |   in|    1|       s_axi|          control|   return void|
+|s_axi_control_WREADY   |  out|    1|       s_axi|          control|   return void|
+|s_axi_control_WDATA    |   in|   32|       s_axi|          control|   return void|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|          control|   return void|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|          control|   return void|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|          control|   return void|
+|s_axi_control_ARADDR   |   in|    4|       s_axi|          control|   return void|
+|s_axi_control_RVALID   |  out|    1|       s_axi|          control|   return void|
+|s_axi_control_RREADY   |   in|    1|       s_axi|          control|   return void|
+|s_axi_control_RDATA    |  out|   32|       s_axi|          control|   return void|
+|s_axi_control_RRESP    |  out|    2|       s_axi|          control|   return void|
+|s_axi_control_BVALID   |  out|    1|       s_axi|          control|   return void|
+|s_axi_control_BREADY   |   in|    1|       s_axi|          control|   return void|
+|s_axi_control_BRESP    |  out|    2|       s_axi|          control|   return void|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  rotary_encoding|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|  rotary_encoding|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|  rotary_encoding|  return value|
+|seq_len_stream_TDATA   |   in|    8|        axis|   seq_len_stream|       pointer|
+|seq_len_stream_TVALID  |   in|    1|        axis|   seq_len_stream|       pointer|
+|seq_len_stream_TREADY  |  out|    1|        axis|   seq_len_stream|       pointer|
+|output_stream_TDATA    |  out|    8|        axis|    output_stream|       pointer|
+|output_stream_TVALID   |  out|    1|        axis|    output_stream|       pointer|
+|output_stream_TREADY   |   in|    1|        axis|    output_stream|       pointer|
++-----------------------+-----+-----+------------+-----------------+--------------+
+
